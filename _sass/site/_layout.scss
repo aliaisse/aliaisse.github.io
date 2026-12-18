@@ -62,11 +62,9 @@
 
   a { display: inline-block; padding: 0.2rem 0; }
 }
-.site-footer__disclaimer {
+.site-footer__meta {
   margin-top: 2rem !important;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
-  max-width: 46rem;
   font-size: 0.85rem;
 }
-.site-footer__meta { font-size: 0.85rem; }

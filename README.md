@@ -14,8 +14,6 @@ within a minute or two. `CNAME` holds the custom domain: do not remove it.
 - `_data/research.yml`, `_data/talks.yml`, `_data/teaching.yml`: page content
 - `_pages/`: Research, Talks, Teaching and CV pages
 - `_layouts/`, `_includes/site/`, `_sass/site/`, `assets/`: design
-- `assets/images/princeton-university-logo.png`: Princeton University logo,
-  used with the site owner's authorization
 
 ## Notes
 

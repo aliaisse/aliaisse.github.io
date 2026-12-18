@@ -1,6 +1,5 @@
-/* Compact header: orange stripe; logo and school; the name in large serif;
-   the menu beneath it; a thin orange divider. The "personal website"
-   clarification lives in the footer only. */
+/* Compact header: orange stripe; the name in large serif; the university and
+   school beneath it in plain text; the menu; a thin orange divider. */
 
 .site-header {
   border-top: 5px solid var(--orange);
@@ -12,37 +11,21 @@
   @media (min-width: $bp-nav) { padding-top: 1.25rem; }
 }
 
-.site-header__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin-bottom: 0.75rem;
-}
-.site-header__top p { margin: 0; }
-
-// Logo, with the school name directly beneath it.
+// Name, with the university and school directly beneath it.
 .affiliation {
+  display: flex;
+  flex-direction: column;
+  margin: 0.45rem 0 0;
   font-family: var(--font-sans);
   line-height: 1.4;
 }
-.affiliation__logo {
-  display: block;
-  width: auto;
-  height: 3rem;                 // mobile
-  max-width: 100%;
-  margin-bottom: 0.4rem;
-
-  @media (min-width: $bp-nav) { height: 3.6rem; }
-}
 .affiliation__university {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 .affiliation__school {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 .site-name {
@@ -93,38 +76,17 @@
   border-top: 1px solid var(--orange);
 }
 
-/* Header top row: logo and school on the left; on mobile the MENU button
-   on the right. */
+/* Header top row: the name on the left; on mobile the MENU button on the right. */
 .site-header__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "aff";
-  align-items: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.affiliation { grid-area: aff; min-width: 0; }
-.nav-toggle { display: none; grid-area: toggle; }
+.site-name { min-width: 0; }
+.nav-toggle { display: none; flex: none; }
 
 @media (max-width: $bp-nav - 0.01em) {
-  .site-header__inner {
-    display: flex;
-    flex-direction: column;
-  }
-  // The menu opens directly under the logo row, above the name.
-  .site-header__top { order: 1; }
-  .site-nav { order: 2; }
-  .site-name { order: 3; }
-  .site-header__divider { order: 4; }
-
-  // Logo and MENU share the first row; the school name runs full width beneath.
-  .js .site-header__top {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "logo toggle" "school school";
-  }
-  .js .affiliation { display: contents; }
-  .js .affiliation__logo,
-  .js .affiliation__university { grid-area: logo; align-self: center; }
-  .js .affiliation__school { grid-area: school; }
-
   .js .nav-toggle {
     display: inline-flex;
     align-items: center;
