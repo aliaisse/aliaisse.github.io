@@ -15,7 +15,7 @@ redirect_from:
   <h2 class="section-label">Education</h2>
   <ul class="entry-list">
     <li class="entry"><span class="entry__year">Expected 2027</span><div class="entry__body"><p>Ph.D., Public &amp; International Affairs — Security Studies &amp; International Relations, Princeton University</p></div></li>
-    <li class="entry"><span class="entry__year">2024</span><div class="entry__body"><p>M.A., Public Affairs, Princeton University</p></div></li>
+    <li class="entry"><span class="entry__year">2025</span><div class="entry__body"><p>M.A., Public Affairs, Princeton University</p></div></li>
     <li class="entry"><span class="entry__year">2021</span><div class="entry__body"><p>M.A., Social Science — Political Science &amp; International Relations, The University of Chicago</p></div></li>
     <li class="entry"><span class="entry__year">2018</span><div class="entry__body"><p>M.S., City &amp; Regional Planning; Minor in Public Policy &amp; Management, The Ohio State University</p></div></li>
     <li class="entry"><span class="entry__year">2015</span><div class="entry__body"><p>B.A., Political Science; Minor in Global Affairs, The University of Texas at San Antonio</p></div></li>
@@ -23,7 +23,7 @@ redirect_from:
 
   <h2 class="section-label">Dissertation</h2>
   <p class="cv-dissertation"><em>{{ site.data.research.dissertation.title }}</em></p>
-  <p>Committee: Christopher Chyba (chair), G. John Ikenberry, Kristopher Ramsay</p>
+  <p>Committee: Christopher Chyba (chair), G. John Ikenberry, Mark Bell</p>
 
   <h2 class="section-label">Selected fellowships &amp; awards</h2>
   <ul class="entry-list">
