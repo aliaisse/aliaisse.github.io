@@ -1,0 +1,185 @@
+/* Compact header: orange stripe; logo and school; the name in large serif;
+   the menu beneath it; a thin orange divider. The "personal website"
+   clarification lives in the footer only. */
+
+.site-header {
+  border-top: 5px solid var(--orange);
+  background: var(--paper);
+}
+.site-header__inner {
+  padding-top: 1rem;
+
+  @media (min-width: $bp-nav) { padding-top: 1.25rem; }
+}
+
+.site-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 0.75rem;
+}
+.site-header__top p { margin: 0; }
+
+// Logo, with the school name directly beneath it.
+.affiliation {
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+.affiliation__logo {
+  display: block;
+  width: auto;
+  height: 3rem;                 // mobile
+  max-width: 100%;
+  margin-bottom: 0.4rem;
+
+  @media (min-width: $bp-nav) { height: 3.6rem; }
+}
+.affiliation__university {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.affiliation__school {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.site-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: unquote("clamp(2.4rem, 1.8rem + 2.4vw, 3.4rem)");
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    &:hover { text-decoration: none; }
+  }
+}
+
+.site-nav { margin-top: 0.6rem; }
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.site-nav li + li::before {
+  content: "|";
+  margin: 0 0.7rem;
+  color: var(--muted);
+}
+.site-nav a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+
+  &:hover,
+  &[aria-current="page"] { border-bottom-color: var(--orange); }
+}
+
+.site-header__divider {
+  margin: 0.75rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--orange);
+}
+
+/* Header top row: logo and school on the left; on mobile the MENU button
+   on the right. */
+.site-header__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "aff";
+  align-items: start;
+}
+.affiliation { grid-area: aff; min-width: 0; }
+.nav-toggle { display: none; grid-area: toggle; }
+
+@media (max-width: $bp-nav - 0.01em) {
+  .site-header__inner {
+    display: flex;
+    flex-direction: column;
+  }
+  // The menu opens directly under the logo row, above the name.
+  .site-header__top { order: 1; }
+  .site-nav { order: 2; }
+  .site-name { order: 3; }
+  .site-header__divider { order: 4; }
+
+  // Logo and MENU share the first row; the school name runs full width beneath.
+  .js .site-header__top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "logo toggle" "school school";
+  }
+  .js .affiliation { display: contents; }
+  .js .affiliation__logo,
+  .js .affiliation__university { grid-area: logo; align-self: center; }
+  .js .affiliation__school { grid-area: school; }
+
+  .js .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin: -0.2rem -0.5rem 0 0;
+    padding: 0 0.5rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .nav-toggle__bars,
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    display: block;
+    width: 1.3rem;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    position: relative;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle__bars::before { top: -7px; }
+  .nav-toggle__bars::after { top: 7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { top: 0; transform: rotate(-45deg); }
+
+  // Vertical dropdown, hidden until MENU is tapped.
+  .js .site-nav { display: none; margin: 0.75rem 0 0.5rem; }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 2px solid var(--orange);
+  }
+  .js .site-nav li { border-bottom: 1px solid var(--rule); }
+  .js .site-nav li + li::before { display: none; }
+  .js .site-nav a {
+    display: block;
+    padding: 0.85rem 0;
+    font-size: 1.05rem;
+    border-bottom: 0;
+    &[aria-current="page"] { border-left: 3px solid var(--orange); padding-left: 0.75rem; }
+  }
+}
+
+@media print {
+  .nav-toggle { display: none !important; }
+}

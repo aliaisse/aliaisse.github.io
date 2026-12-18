@@ -1,0 +1,37 @@
+---
+layout: default
+body_class: page-home
+---
+{%- assign profile = site.data.profile -%}
+{%- comment -%}
+  Desktop: photo (with profile details under it) beside the biography.
+  Mobile: photo, then biography, then profile details.
+{%- endcomment -%}
+<div class="wrap home">
+  <img class="home__photo" src="{{ profile.photo | relative_url }}" alt="{{ profile.photo_alt }}" width="828" height="786">
+
+  <section class="home__bio prose" aria-label="Biography">
+    {{ content }}
+  </section>
+
+  <aside class="home__details" aria-label="Profile">
+    <p class="home__position">{{ profile.position }}</p>
+    <p>{{ profile.affiliation }}</p>
+    {%- if profile.fellowship %}
+    <p class="home__note">{{ profile.fellowship }}</p>
+    {%- endif %}
+    {%- if profile.job_market %}
+    <p class="home__note">{{ profile.job_market }}</p>
+    {%- endif %}
+
+    <h2 class="home__label">Contact</h2>
+    {% include site/contact-links.html class="contact-links" %}
+
+    <h2 class="home__label">Research interests</h2>
+    <ul class="plain-list">
+      {%- for interest in profile.interests %}
+      <li>{{ interest }}</li>
+      {%- endfor %}
+    </ul>
+  </aside>
+</div>

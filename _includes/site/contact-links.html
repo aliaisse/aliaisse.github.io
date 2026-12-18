@@ -1,0 +1,14 @@
+{%- comment -%}
+  Email and profile links as a plain list. Usage:
+  {% include site/contact-links.html class="contact-links" %}
+  Pass email="hide" to leave out the Email link (e.g. where the address is shown).
+{%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+<ul class="{{ include.class | default: 'contact-links' }}">
+  {%- unless include.email == "hide" %}
+  <li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+  {%- endunless %}
+  {%- for link in profile.links %}
+  <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
+  {%- endfor %}
+</ul>

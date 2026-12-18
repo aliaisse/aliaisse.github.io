@@ -1,0 +1,52 @@
+/* Homepage: photo with the biography beside it (desktop) or beneath it
+   (mobile); profile details sit under the photo, or after the biography. */
+
+.home {
+  display: grid;
+  grid-template-areas: "photo" "bio" "details";
+  gap: 2rem;
+  padding-top: 2.25rem;
+
+  @media (min-width: $bp-wide) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "photo bio" "details bio";
+    gap: 1.75rem 4rem;
+    padding-top: 2.75rem;
+  }
+}
+
+.home__photo {
+  grid-area: photo;
+  display: block;
+  width: 12rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+
+  @media (min-width: $bp-wide) { width: 100%; }
+}
+
+.home__bio {
+  grid-area: bio;
+  > p:first-child { margin-top: -0.3rem; }
+}
+
+.home__details {
+  grid-area: details;
+  font-size: 0.95rem;
+
+  p { margin: 0 0 0.5rem; line-height: 1.45; text-wrap: pretty; }
+}
+.home__position { font-weight: 600; }
+.home__note { color: var(--muted); }
+.home__label {
+  margin: 1.5rem 0 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--orange);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

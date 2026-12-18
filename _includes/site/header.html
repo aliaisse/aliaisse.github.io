@@ -1,0 +1,45 @@
+{%- assign profile = site.data.profile -%}
+{%- comment -%}
+  Order: university logo, school, name, menu, then a thin orange divider.
+  The logo is the official Princeton University file (shield + two-line
+  wordmark), used with the site owner's stated authorization. The SVG is used
+  if present, otherwise the PNG; with neither, the university name is text.
+{%- endcomment -%}
+{%- assign static_paths = site.static_files | map: "path" -%}
+{%- assign logo_path = "" -%}
+{%- if static_paths contains "/assets/images/princeton-university-logo.svg" -%}
+  {%- assign logo_path = "/assets/images/princeton-university-logo.svg" -%}
+{%- elsif static_paths contains "/assets/images/princeton-university-logo.png" -%}
+  {%- assign logo_path = "/assets/images/princeton-university-logo.png" -%}
+{%- endif -%}
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <div class="site-header__top">
+      <div class="affiliation">
+        {%- if logo_path != "" %}
+        <img class="affiliation__logo" src="{{ logo_path | relative_url }}" alt="Princeton University" width="452" height="136">
+        {%- else %}
+        <p class="affiliation__university">Princeton University</p>
+        {%- endif %}
+        <p class="affiliation__school">School of Public and International Affairs</p>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__label">Menu</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+    {%- if page.url == "/" %}
+    <h1 class="site-name"><a href="{{ '/' | relative_url }}" aria-current="page">{{ profile.name }}</a></h1>
+    {%- else %}
+    <p class="site-name"><a href="{{ '/' | relative_url }}">{{ profile.name }}</a></p>
+    {%- endif %}
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {%- for link in site.data.navigation.main %}
+        <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <hr class="site-header__divider">
+  </div>
+</header>

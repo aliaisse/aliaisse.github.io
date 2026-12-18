@@ -1,0 +1,14 @@
+/* Print: plain black on white, no navigation or embedded PDF */
+
+@media print {
+  :root { --orange: #000; --muted: #333; --rule: #bbb; }
+  body { font-size: 11pt; }
+  .site-nav,
+  .skip-link,
+  .cv-embed,
+  .site-footer__links { display: none !important; }
+  .site-header { border-top-width: 2px; }
+  .page__content a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  .entry,
+  .course { break-inside: avoid; }
+}

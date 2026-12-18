@@ -1,0 +1,52 @@
+# Research entries, grouped for the Research page. The CV is the authoritative
+# source for titles and statuses; entries not on the CV keep the wording from
+# the previous Research page.
+#
+# Optional per-entry fields (rendered only when present):
+#   abstract: "…"        shown in an expandable "Abstract" box
+#   pdf: "/files/…pdf"   link to a PDF in this repository
+#   url: "https://…"     link to a published or external version
+
+# Dissertation title as given on the CV; summary sentence from the homepage bio.
+dissertation:
+  title: "The Politics of Nuclear Prevention: Strategic Choices in Proliferation Crises"
+  summary: "My dissertation examines counterproliferation strategy and proliferation crises."
+
+groups:
+  - title: "Forthcoming & under review"
+    entries:
+      - year: 2024
+        authors: "Isse, A."
+        title: "The Strategies of Coercion in the Nuclear Era: From Diplomacy to War"
+        status: "Forthcoming"
+      - year: 2024
+        authors: "Isse, A."
+        title: "Between Coercion and Inducements: Ensuring Compliance in Nuclear Disarmament under the NPT and TPNW"
+        status: "Under review"
+
+  - title: "Works in progress"
+    id: works-in-progress
+    entries:
+      - year: 2026
+        authors: "Isse, A."
+        title: "U.S.–U.K. Nuclear Partnership: Cooperation, Integration, and Strategic Interdependence"
+        status: "In preparation"
+      - year: 2026
+        authors: "Isse, A."
+        title: "Authoritarian Calculus and the Risk of Nuclear Use: Executive Power and Brinkmanship in North Korea and Iran"
+        status: "In progress"
+      - year: 2026
+        authors: "Isse, A."
+        title: "From Coercion to Cooperation: Reversing Nuclear Programs Through Guarantees"
+        status: "Manuscript"
+
+  - title: "Earlier papers"
+    entries:
+      - year: 2021
+        authors: "Isse, A."
+        title: "Statebuilding in Somalia: The Role of International Actors and Actions"
+        venue: "University of Chicago"
+      - year: 2018
+        authors: "Isse, A."
+        title: "Spatial Integration of Immigrants: A Case Study of East African Immigrants in Columbus, Ohio"
+        venue: "The Ohio State University"

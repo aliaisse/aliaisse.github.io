@@ -1,0 +1,57 @@
+{%- assign profile = site.data.profile -%}
+{%- if page.url == "/" -%}
+  {%- assign seo_title = profile.name | append: " · Princeton University" -%}
+{%- elsif page.title -%}
+  {%- assign seo_title = page.title | strip_html | append: " · " | append: profile.name -%}
+{%- else -%}
+  {%- assign seo_title = profile.name -%}
+{%- endif -%}
+{%- assign seo_description = page.description | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+{%- comment -%} Changes on every build, so browsers fetch fresh CSS/JS after each deploy. {%- endcomment -%}
+{%- assign asset_version = site.time | date: "%Y%m%d%H%M%S" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="author" content="{{ profile.name }}">
+
+<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ profile.name }}">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ profile.photo | absolute_url }}">
+<meta property="og:image:alt" content="{{ profile.photo_alt }}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@issemehdi">
+
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/site/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/site/source-sans-3.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_version }}">
+<script>document.documentElement.className += " js";</script>
+<script src="{{ '/assets/js/nav.js' | relative_url }}?v={{ asset_version }}" defer></script>
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ profile.name }}">
+
+{%- if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ profile.name | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "image": {{ profile.photo | absolute_url | jsonify }},
+  "email": {{ profile.email | prepend: "mailto:" | jsonify }},
+  "jobTitle": "Ph.D. Candidate, Security Studies & International Relations",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Princeton University" },
+  "knowsAbout": {{ profile.interests | jsonify }},
+  "sameAs": {{ profile.links | map: "url" | jsonify }}
+}
+</script>
+{%- endif %}

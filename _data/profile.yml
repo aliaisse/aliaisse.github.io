@@ -1,0 +1,38 @@
+# Single source for the name, roles and links shown in the header, homepage,
+# footer and search metadata.
+
+name: "Ali Isse"
+preferred_name: "Mehdi"
+display_name: "Ali Isse"
+# Other forms of the name. Not currently used: titles and metadata use `name` only.
+name_variants:
+  - "Mehdi Isse"
+  - "Ali A. Isse"
+
+# Homepage identity lines, shown in this order.
+position: "Ph.D. Candidate, Security Studies & International Relations"
+affiliation: "Princeton School of Public and International Affairs, Princeton University"
+fellowship: "2025–26 Resident Fellow, Nuclear Security Program, MacMillan Center, Yale University"
+job_market: "On the academic job market, 2026–27."
+
+interests:
+  - "Nuclear proliferation & counterproliferation"
+  - "Coercive diplomacy"
+  - "International security"
+  - "U.S. foreign policy"
+
+photo: "/mehdi.jpg"
+photo_alt: "Portrait of Ali Isse"
+
+email: "ai9431@princeton.edu"
+cv: "/cv.pdf"
+links:
+  - label: "ORCID"
+    icon: orcid
+    url: "https://orcid.org/0009-0009-0548-6234"
+  - label: "LinkedIn"
+    icon: linkedin
+    url: "https://www.linkedin.com/in/ali-a-i-28a95683"
+  - label: "X"
+    icon: x
+    url: "https://x.com/issemehdi"

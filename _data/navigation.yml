@@ -1,0 +1,10 @@
+main:
+  - title: "Home"
+    url: /
+  - title: "Research"
+    url: /research/
+  - title: "Teaching"
+    url: /teaching/
+  - title: "CV"
+    url: /cv/
+# Talks has its own page (/talks/), linked from the homepage and the footer.
